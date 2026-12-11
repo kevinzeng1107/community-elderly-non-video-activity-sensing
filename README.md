@@ -10,7 +10,7 @@
 
 ## 檔案說明
 
-- `index.html` — 即時監測儀表板（未偵測移動時間、狀態、最後更新時間）
+- `index.html` — 即時監測儀表板（未偵測移動時間、狀態、最後更新時間、18650 電池電量與電壓）
 - `firmware/main.cpp` — ESP32 韌體（Arduino 架構）：PIR 感測、MQTT 上傳、蜂鳴器警示
 
 ## 韌體
@@ -24,7 +24,8 @@
 
 - Topic：`t12/elderly_care/room01`（需與 ESP32 的 `mqtt_topic` 一致）
 - Broker：`wss://broker.emqx.io:8084/mqtt`
-- 訊息格式：`{"idle": 秒數, "status": "WARMUP" | "NORMAL" | "ALERT"}`
+- 訊息格式：`{"idle": 秒數, "status": "WARMUP" | "NORMAL" | "ALERT", "battery": 電量百分比, "voltage": 電壓}`
+- 儀表板支援顯示 `battery`（%）與 `voltage`（V）；目前韌體尚未上傳這兩個欄位，沒收到時顯示 `--`，電量 ≤ 20% 時以紅字提醒
 
 ## 狀態說明
 

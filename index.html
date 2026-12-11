@@ -6,13 +6,14 @@
   <script src="https://unpkg.com/mqtt/dist/mqtt.min.js"></script>
   <style>
     body { font-family: sans-serif; background: #f4f6f9; display: flex; justify-content: center; padding-top: 50px; }
-    .card { background: white; padding: 30px; border-radius: 16px; box-shadow: 0 4px 12px rgba(0,0,0,0.1); width: 380px; text-align: center; }
+    .card { background: white; padding: 30px; border-radius: 16px; box-shadow: 0 4px 12px rgba(0,0,0,0.1); width: 390px; text-align: center; }
     .badge { padding: 15px; border-radius: 12px; font-size: 24px; font-weight: bold; margin: 20px 0; }
     .warmup { background: #fff3cd; color: #856404; }
     .normal { background: #d4edda; color: #155724; }
     .alert  { background: #f8d7da; color: #721c24; animation: blink 1s infinite; }
     @keyframes blink { 50% { opacity: 0.5; } }
-    .info { color: #555; font-size: 16px; line-height: 1.8; }
+    .info { color: #444; font-size: 16px; line-height: 1.9; text-align: left; background: #f8f9fa; padding: 15px 18px; border-radius: 12px; }
+    .low-bat { color: #c0392b; font-weight: bold; }
   </style>
 </head>
 <body>
@@ -22,9 +23,10 @@
     <div id="statusBox" class="badge warmup">連線中...</div>
     <div class="info">
       <div>未偵測移動時間：<strong id="idleSec">--</strong> 秒</div>
+      <div>18650 電池電量：<strong id="batPct">--</strong>%（<span id="batVolt">--</span> V）</div>
       <div>最後更新時間：<span id="lastTime">--</span></div>
-      <div style="font-size:12px; color:#999; margin-top:10px;">（超過 30 秒無活動將觸發關懷警示）</div>
     </div>
+    <div style="font-size:12px; color:#999; margin-top:12px;">（超過 30 秒無活動將觸發關懷警示）</div>
   </div>
 
   <script>
@@ -39,8 +41,16 @@
     client.on("message", (topic, message) => {
       const data = JSON.parse(message.toString());
       const box = document.getElementById("statusBox");
-      document.getElementById("idleSec").innerText = data.idle;
+      const batEl = document.getElementById("batPct");
+
+      document.getElementById("idleSec").innerText = data.idle ?? "--";
+      document.getElementById("batVolt").innerText = data.voltage ?? "--";
       document.getElementById("lastTime").innerText = new Date().toLocaleTimeString();
+
+      if (data.battery !== undefined) {
+        batEl.innerText = data.battery;
+        batEl.className = data.battery <= 20 ? "low-bat" : "";
+      }
 
       if (data.status === "WARMUP") {
         box.className = "badge warmup";
