@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html lang="zh-TW">
+<head>
+  <meta charset="UTF-8">
+  <title>T12 社區獨居長輩非影像活動感測</title>
+  <script src="https://unpkg.com/mqtt/dist/mqtt.min.js"></script>
+  <style>
+    body { font-family: sans-serif; background: #f4f6f9; display: flex; justify-content: center; padding-top: 50px; }
+    .card { background: white; padding: 30px; border-radius: 16px; box-shadow: 0 4px 12px rgba(0,0,0,0.1); width: 380px; text-align: center; }
+    .badge { padding: 15px; border-radius: 12px; font-size: 24px; font-weight: bold; margin: 20px 0; }
+    .warmup { background: #fff3cd; color: #856404; }
+    .normal { background: #d4edda; color: #155724; }
+    .alert  { background: #f8d7da; color: #721c24; animation: blink 1s infinite; }
+    @keyframes blink { 50% { opacity: 0.5; } }
+    .info { color: #555; font-size: 16px; line-height: 1.8; }
+  </style>
+</head>
+<body>
+  <div class="card">
+    <h2>T12 居家非影像活動感測</h2>
+    <p style="color:#888; font-size:14px;">個案代號：長輩 A（無鏡頭／無錄音）</p>
+    <div id="statusBox" class="badge warmup">連線中...</div>
+    <div class="info">
+      <div>未偵測移動時間：<strong id="idleSec">--</strong> 秒</div>
+      <div>最後更新時間：<span id="lastTime">--</span></div>
+      <div style="font-size:12px; color:#999; margin-top:10px;">（超過 30 秒無活動將觸發關懷警示）</div>
+    </div>
+  </div>
+
+  <script>
+    const TOPIC = "t12/elderly_care/room01"; // 需與 ESP32 的 mqtt_topic 一致
+    const client = mqtt.connect("wss://broker.emqx.io:8084/mqtt");
+
+    client.on("connect", () => {
+      client.subscribe(TOPIC);
+      document.getElementById("statusBox").innerText = "等待感測器訊號...";
+    });
+
+    client.on("message", (topic, message) => {
+      const data = JSON.parse(message.toString());
+      const box = document.getElementById("statusBox");
+      document.getElementById("idleSec").innerText = data.idle;
+      document.getElementById("lastTime").innerText = new Date().toLocaleTimeString();
+
+      if (data.status === "WARMUP") {
+        box.className = "badge warmup";
+        box.innerText = "感測器暖機中...";
+      } else if (data.status === "NORMAL") {
+        box.className = "badge normal";
+        box.innerText = "活動正常";
+      } else if (data.status === "ALERT") {
+        box.className = "badge alert";
+        box.innerText = "⚠️ 長時間無活動警示！";
+      }
+    });
+  </script>
+</body>
+</html>
