@@ -11,6 +11,14 @@
 ## 檔案說明
 
 - `index.html` — 即時監測儀表板（未偵測移動時間、狀態、最後更新時間）
+- `firmware/main.cpp` — ESP32 韌體（Arduino 架構）：PIR 感測、MQTT 上傳、蜂鳴器警示
+
+## 韌體
+
+- 位置：`firmware/main.cpp`，需安裝 PubSubClient 函式庫
+- 接線：PIR 訊號接 GPIO 27，蜂鳴器接 GPIO 26
+- Wi-Fi 僅支援 2.4GHz，帳號密碼在檔案開頭的 `ssid` / `password` 修改
+- 上傳間隔每 2 秒；暖機 30 秒，30 秒無移動即警示（測試用數值）
 
 ## MQTT
 
