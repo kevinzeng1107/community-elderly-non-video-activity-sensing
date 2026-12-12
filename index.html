@@ -109,6 +109,14 @@ body{margin:0!important;font-family:"Noto Sans TC","PingFang TC","Microsoft Jhen
   .app-main .badge{font-size:22px}
 }
 </style>
+<style>/* desktop-v2: table/section cards span full width */
+@media (min-width:1024px){
+  .app-main>.card:has(table),.app-main>.panel:has(table),
+  .app-main>h2+.card,.app-main>h2+.panel{grid-column:1/-1}
+  .app-main:has(>.card table)>.card,.app-main:has(>.panel table)>.panel{grid-column:1/-1}
+}
+.app-main .card:has(table),.app-main .panel:has(table){overflow-x:auto}
+</style>
 </head>
 <body>
 <header class="app-header"><div class="app-icon" aria-hidden="true"><svg viewBox="0 0 48 48"><circle cx="24" cy="30" r="3.5"/><path d="M14 20a14 14 0 0 1 20 0M10 13a21 21 0 0 1 28 0M18 27a8 8 0 0 1 12 0"/><path d="M24 38h.01"/></svg></div><div class="app-titles"><div class="app-name">T12 社區獨居長輩非影像活動感測</div><div class="app-sub">115 智慧雨林人才培育計畫 · T12</div></div><span class="app-badge">MQTT 即時儀表板 · PIR 感測</span></header>
