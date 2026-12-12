@@ -65,18 +65,36 @@ body{margin:0!important;font-family:"Noto Sans TC","PingFang TC","Microsoft Jhen
 .app-main button{width:100%;margin-bottom:8px}
 }
 </style>
+<style id="inner-icons">
+/* ---- 儀表板內部圖示（inline SVG，離線可用，僅外觀） ---- */
+.ii{display:inline-flex;align-items:center;justify-content:center;flex:none;width:30px;height:30px;border-radius:9px;background:var(--accent-soft,#eef2ff);color:var(--accent,#334155);margin-right:9px;vertical-align:-9px}
+.ii svg{width:19px;height:19px;display:block}
+.app-main h1 .ii,.app-main h2 .ii{width:34px;height:34px;border-radius:10px;vertical-align:-10px}
+.app-main h1 .ii svg,.app-main h2 .ii svg{width:21px;height:21px}
+.app-main h3 .ii{width:28px;height:28px;vertical-align:-8px}
+.app-main button .ii{width:24px;height:24px;border-radius:7px;background:rgba(255,255,255,.2);color:#fff;margin-right:7px;vertical-align:-7px}
+.app-main button .ii svg{width:16px;height:16px}
+.app-main label .ii{width:24px;height:24px;border-radius:7px;margin-right:6px;vertical-align:-7px}
+.app-main label .ii svg{width:15px;height:15px}
+.app-main .stat .ii,.app-main .count .ii{width:32px;height:32px;margin:0 0 6px}
+.app-main .info .ii,.app-main .note .ii{width:26px;height:26px;vertical-align:-8px}
+.app-main .info>div{margin:2px 0}
+.app-main .sub .ii{width:26px;height:26px}
+@media (max-width:640px){.ii{width:27px;height:27px}.app-main h1 .ii,.app-main h2 .ii{width:30px;height:30px}}
+</style>
 </head>
 <body>
 <header class="app-header"><div class="app-icon" aria-hidden="true"><svg viewBox="0 0 48 48"><circle cx="24" cy="30" r="3.5"/><path d="M14 20a14 14 0 0 1 20 0M10 13a21 21 0 0 1 28 0M18 27a8 8 0 0 1 12 0"/><path d="M24 38h.01"/></svg></div><div class="app-titles"><div class="app-name">T12 社區獨居長輩非影像活動感測</div><div class="app-sub">115 智慧雨林人才培育計畫 · T12</div></div><span class="app-badge">MQTT 即時儀表板 · PIR 感測</span></header>
 <main class="app-main">
   <div class="card">
-    <h2>T12 居家非影像活動感測</h2>
-    <p style="color:#888; font-size:14px;">個案代號：長輩 A（無鏡頭／無錄音）</p>
+    <h2><span class="ii" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="13" r="2"/><path d="M7.5 8.5a6.5 6.5 0 0 1 9 0M4.8 5.8a10.5 10.5 0 0 1 14.4 0M12 15v6M8 21h8"/></svg></span>T12 居家非影像活動感測</h2>
+    <p style="color:#888; font-size:14px;"><span class="ii" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="8" r="4"/><path d="M4 21c1.5-4 4.5-6 8-6s6.5 2 8 6"/></svg></span>個案代號：長輩 A（無鏡頭／無錄音）</p>
+    <div aria-hidden="true" style="display:flex;justify-content:center;gap:10px;margin:16px 0 2px"><span class="ii" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="13" r="2"/><path d="M7.5 8.5a6.5 6.5 0 0 1 9 0M4.8 5.8a10.5 10.5 0 0 1 14.4 0M12 15v6M8 21h8"/></svg></span><span class="ii" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 12h4l2.5-7 4 14L16 12h5"/></svg></span><span class="ii" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 16v-5a6 6 0 0 1 12 0v5l1.5 3h-15z"/><path d="M10 21a2.2 2.2 0 0 0 4 0"/></svg></span></div>
     <div id="statusBox" class="badge warmup">連線中...</div>
     <div class="info">
-      <div>未偵測移動時間：<strong id="idleSec">--</strong> 秒</div>
-      <div>18650 電池電量：<strong id="batPct">--</strong>%（<span id="batVolt">--</span> V）</div>
-      <div>最後更新時間：<span id="lastTime">--</span></div>
+      <div><span class="ii" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg></span>未偵測移動時間：<strong id="idleSec">--</strong> 秒</div>
+      <div><span class="ii" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="8" width="17" height="8" rx="2"/><path d="M22 11v2M6 11v2M10 11v2"/></svg></span>18650 電池電量：<strong id="batPct">--</strong>%（<span id="batVolt">--</span> V）</div>
+      <div><span class="ii" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg></span>最後更新時間：<span id="lastTime">--</span></div>
     </div>
     <div style="font-size:12px; color:#999; margin-top:12px;">（超過 30 秒無活動將觸發關懷警示）</div>
   </div>
